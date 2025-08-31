@@ -1,0 +1,49 @@
+<div class="container mt-4">
+  <div class="row">
+    <!-- قائمة الدروس -->
+    <div class="col-md-4">
+      <ul class="list-group">
+        <li
+          *ngFor="let lesson of courseContent"
+          (click)="selectItem(lesson)"
+          class="list-group-item d-flex align-items-center justify-content-between"
+          [class.active]="selectedItem?._id === lesson._id">
+
+          {{ lesson.title }}
+
+          <!-- علامة Watched -->
+          <span *ngIf="lesson.watched" class="badge bg-success ms-2">Watched</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- مشغل الفيديو -->
+    <div class="col-md-8">
+      <div *ngIf="selectedItem">
+        <!-- لو YouTube -->
+        <div class="ratio ratio-16x9 mb-3"
+             *ngIf="selectedItem?.videoURL?.includes('youtube') || selectedItem?.videoURL?.includes('youtu.be')">
+          <iframe [src]="getSafeUrl(selectedItem?.videoURL!)" frameborder="0" allowfullscreen
+                  >
+          </iframe>
+        </div>
+
+        <!-- لو MP4 -->
+        <video *ngIf="selectedItem.videoURL?.endsWith('.mp4')"
+               class="w-100 rounded shadow mb-3"
+               controls
+               (ended)="onVideoEnded(selectedItem!)">
+          <source [src]="selectedItem?.videoURL" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو
+        </video>
+      </div>
+
+      <!-- زر الشهادة -->
+      <div *ngIf="allLessonsWatched()" class="text-center mt-3">
+        <button class="btn btn-primary" (click)="goToCertificate()">
+          🎓 عرض الشهادة
+        </button>
+      </div>
+    </div>
+   </div>
+</div>

@@ -1,0 +1,86 @@
+<!-- Modal -->
+<div class="modal fade" [ngClass]="{'show d-block': showModal}" [attr.aria-hidden]="showModal ? null : true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header">
+        <h5 class="modal-title" id="createCourseLabel">Create New Course</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="courseForm" (ngSubmit)="onSubmit()">
+          
+          <!-- Course Title -->
+          <div class="mb-3">
+            <label class="form-label">Course Title</label>
+            <input type="text" formControlName="title" class="form-control" placeholder="Enter course title">
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea formControlName="description" class="form-control" placeholder="Course description" rows="3"></textarea>
+          </div>
+
+          <!-- Category & Level -->
+          <div class="row g-3 mb-3">
+            <div class="col">
+              <label class="form-label">Category</label>
+              <select formControlName="category" class="form-select">
+                <option value="" disabled selected>Select category</option>
+                <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+              </select>
+            </div>
+            <div class="col">
+              <label class="form-label">Level</label>
+              <select formControlName="level" class="form-select">
+                <option value="" disabled selected>Select level</option>
+                <option *ngFor="let lvl of levels" [value]="lvl">{{ lvl }}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Price & Duration -->
+          <div class="row g-3 mb-3">
+            <div class="col">
+              <label class="form-label">Price ($)</label>
+              <input type="number" formControlName="price" class="form-control" min="0">
+            </div>
+            <div class="col">
+              <label class="form-label">Duration (hours)</label>
+              <input type="number" formControlName="duration" class="form-control" min="1">
+            </div>
+          </div>
+
+          <!-- Video URL & Upload -->
+          <div class="row g-3 mb-3">
+            <div class="col">
+              <label class="form-label">Video URL</label>
+              <input 
+                type="url" 
+                formControlName="videoUrl" 
+                class="form-control" 
+                placeholder="Enter video URL">
+            </div>
+            <div class="col">
+              <label class="form-label">Upload Video</label>
+              <input 
+                type="file" 
+                formControlName="videoFile" 
+                class="form-control" 
+                accept="video/*">
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-primary w-100">
+            Create Course
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
