@@ -48,8 +48,8 @@
               class="form-control" 
               placeholder="Type a message..." 
               [(ngModel)]="newMessage"
-              (keyup.enter)="sendMessage()">
-            <button class="btn btn-primary" (click)="sendMessage()">Send</button>
+              (keyup.enter)="sendMessage(newMessage, selectedChat?.otherUser._id)">
+            <button class="btn btn-primary" (click)="sendMessage(newMessage, selectedChat?.otherUser._id)">Send</button>
           </div>
         </div>
       </div>

@@ -74,18 +74,12 @@ export class LoginComponent {
       this.authService.login(loginData).subscribe({
         next: (res: any) => {
           if (res.token) {
-            // 1️⃣ خزّن التوكن في localStorage
-            // this.authService.setUser(res.token);
-          
-            // // 2️⃣ خزّن بيانات المستخدم
-            // this.authService.setUser(res.user);
-          
-            // 3️⃣ اعمل decode للـ token
+            // 3️ اعمل decode للـ token
             const decoded = this.authService.decodeToken();
             const role = decoded?.role;
           
-            // 4️⃣ وجّه حسب الدور
-            if (role === 'student') this.router.navigate(['/dashbord-user']);
+            // 4️ وجّه حسب الدور
+            if (role === 'student') this.router.navigate(['/dashboard-student']);
             else if (role === 'instructor') this.router.navigate(['/instructor-dashboard']);
             else if (role === 'admin') this.router.navigate(['/dashboard']);
             else this.router.navigate(['/home']);

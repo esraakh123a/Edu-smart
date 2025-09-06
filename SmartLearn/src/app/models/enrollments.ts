@@ -5,10 +5,7 @@ export interface Enrollment {
       _id: string;
       title: string;
       coverImageURL: string;
-      instructorId: {
-        _id: string;
-        name: string;
-      }
+      instructorID: string;
     };
     progress: number; // نسبة التقدم
   }

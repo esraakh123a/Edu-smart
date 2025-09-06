@@ -14,6 +14,7 @@ export class InstructorDashboardComponent implements OnInit {
   instructorId: string;
   totalStudents: number = 0;
   showModal: boolean = false;
+  showLessonModal: boolean = false;
 
 
 
@@ -41,10 +42,15 @@ export class InstructorDashboardComponent implements OnInit {
         this.instructorName = 'Instructor';
       }
     });
-
     // جلب كورسات الانستراكتور
-    this.dashboardService.getInstructorCourses().subscribe(data => {
-      this.courses = data;
+    this.dashboardService.getInstructorCourses().subscribe({
+      next: (data: Cours[]) => {
+        this.courses = data;
+        console.log('Courses from API:', data);
+      },
+      error: (err: Error) => {
+        console.error('Error fetching instructor courses:', err.message);
+      }
     });
 
     // يمكن تضيف جلب بيانات أخرى هنا حسب الحاجة
@@ -61,12 +67,21 @@ export class InstructorDashboardComponent implements OnInit {
 
   closeModal() {
     this.showModal = false;
+    document.body.classList.remove('modal-open');
+    const modalBackdrop = document.querySelector('.modal-backdrop');
+    if (modalBackdrop) modalBackdrop.remove();
   }
+  
   // لو عايز تضيف logout
   // logout(): void {
   //   this.authService.logout();
   //   this.router.navigate(['/login']);
   // }
+  deleteCourse(courseId: string){
+    this.dashboardService.deleteCourse(courseId).subscribe();
+  }
+  openLessonModal() { this.showLessonModal = true; }
+  closeLessonModal() { this.showLessonModal = false; }
 }
 
 

@@ -26,4 +26,11 @@ export class EnrollmentsService {
   updateProgress(enrollmentId: string, progress: number): Observable<Enrollment> {
     return this.http.put<Enrollment>(`${this.apiUrl}/${enrollmentId}`, { progress });
   }
+  // ✅ complete-lesson
+// ✅ تحدّث تقدم درس معين
+completeLesson(enrollmentId: string, lessonId: string) {
+  return this.http.put(`${this.apiUrl}/${enrollmentId}/complete-lesson`, { lessonId });
+  console.log('EnrollmentId:', enrollmentId, 'LessonId:', lessonId);
+}
+
 }

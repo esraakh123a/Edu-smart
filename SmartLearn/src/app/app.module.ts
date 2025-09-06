@@ -51,6 +51,7 @@ import { UnauthorizedComponent } from './components/unauthorized/unauthorized.co
 import { CoursesManagementComponent } from './components/courses-management/courses-management.component';
 import { ProfileComponent } from './components/profile/profile.component';
 import { UserDetailsComponent } from './components/user-details/user-details.component';
+import { CreateLessonComponent } from './components/create-lesson/create-lesson.component';
 
 @NgModule({
   declarations: [
@@ -93,7 +94,8 @@ import { UserDetailsComponent } from './components/user-details/user-details.com
     UnauthorizedComponent,
     CoursesManagementComponent,
     ProfileComponent,
-    UserDetailsComponent
+    UserDetailsComponent,
+    CreateLessonComponent
 
   ],
   imports: [AppRoutingModule, FormsModule, ReactiveFormsModule, HttpClientModule, BrowserModule, FontAwesomeModule, CommonModule],

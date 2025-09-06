@@ -21,6 +21,7 @@ export class DashbordUserComponent {
     hours: 135,
     certificates: 1,
   };
+  
 
   enrollments: Enrollment[] = []; // هنا هنخزن كل الاشتراكات
 
@@ -48,8 +49,8 @@ export class DashbordUserComponent {
       next: (data) => {
         this.enrollments = data;
         console.log('My enrollments:', this.enrollments);
-
         this.stats.enrolled = this.enrollments.length;
+        
         // this.stats.completed = this.enrollments.filter(e => (e.progress || 0) === 100).length;
         // this.stats.hours = this.enrollments.reduce((sum, e) => sum + (e.hours || 0), 0); // لو عندك hours لكل كورس
         // this.stats.certificates = this.enrollments.filter(e => (e.progress || 0) === 100).length;
@@ -59,9 +60,25 @@ export class DashbordUserComponent {
       },
     });
   }
+  messageInstructor(instructorId?: string) {
+    if (!instructorId) {
+      console.error("Instructor ID not found for this course");
+      return;
+    }
+  
+    console.log("Navigating to messages with instructor:", instructorId);
+  
+    this.router.navigate(['/massages'], {
+      queryParams: { instructorId }
+    });
+  }
+  
   goTolesson(courseId?: string) {
     if (courseId) {
+      console.log('CourseId:', courseId);
       this.router.navigate(['/lesson', courseId]);
     }
+    
   }
+  
 }

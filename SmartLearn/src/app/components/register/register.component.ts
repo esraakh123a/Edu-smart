@@ -69,15 +69,16 @@ export class RegisterComponent {
         });
 
         const user = res.user;
-
-        if (user.role === 'instructor') {
+        if (user.role === 'admin') {
+          this.router.navigate(['/dashboard']);
+        } else if (user.role === 'instructor') {
           if (user.isApproved) {
-            this.router.navigate(['/instructor-dashboard']);
+            this.router.navigate(['/instructor']);
           } else {
             this.router.navigate(['/instructor-status']);
           }
         } else {
-          this.router.navigate(['/home']);
+          this.router.navigate(['/dashboard-student']);
         }
       },
       error: (err) => {

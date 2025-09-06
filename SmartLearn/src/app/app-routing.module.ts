@@ -23,152 +23,130 @@ import { CourseCreateComponent } from "./components/create-course/create-course.
 import { LessonComponent } from "./components/lesson/lesson.component";
 import { InstructorDashboardComponent } from "./components/instructor-dashboard/instructor-dashboard.component";
 import { DashbordUserComponent } from "./components/dashbord-user/dashbord-user.component";
-import { authLoginGuard} from "./guard/user/student-guard.guard";
-import { UnauthorizedComponent } from "./components/unauthorized/unauthorized.component";
 import { ProfileComponent } from "./components/profile/profile.component";
 import { CoursesManagementComponent } from "./components/courses-management/courses-management.component";
 import { UserDetailsComponent } from "./components/user-details/user-details.component";
+import { UnauthorizedComponent } from "./components/unauthorized/unauthorized.component";
+import { authLoginGuard, authRoleGuard } from "./guard/user/student-guard.guard";
+import { CreateLessonComponent } from "./components/create-lesson/create-lesson.component";
 
 const routes: Routes = [
-  {
-    path: "",
-    component: HomeComponent
-  },
-  {
-    path: "home",
-    component: HomeComponent
-  },
-  {
-    path: "courses-list",
-    component: CoursesListComponent
-  },
-  {
-    path: "course-details/:id",
-    component: CourseDetailsComponent
-  },
+  { path: "", component: HomeComponent },
+  { path: "home", component: HomeComponent },
+  { path: "courses-list", component: CoursesListComponent },
+  { path: "course-details/:id", component: CourseDetailsComponent },
+  
+  
+  // صفحات الطلاب
   {
     path: "checkout/:id",
     component: CheckoutComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'student' },
+    canActivate: [authRoleGuard],
+    data: { roles: ['student'] }
   },
   {
     path: "payment-success",
     component: PaymentSuccessComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'student' },
+    canActivate: [authRoleGuard],
+    data: { roles: ['student'] }
   },
   {
-    path: "login",
-    component: LoginComponent,
-    canActivate: [authLoginGuard],
+    path: "dashboard-student",
+    component: DashbordUserComponent,
+    canActivate: [authRoleGuard],
+    data: { roles: ['student'] }
   },
   {
-    path: "register",
-    component: RegisterComponent,
-    canActivate: [authLoginGuard],
+    path: "courses-management",
+    component: CoursesManagementComponent,
+    canActivate: [authRoleGuard],
+    data: { roles: ['student'] }
+  },
+
+  // صفحات المدرسين
+  {
+    path: "create-course",
+    component: CourseCreateComponent,
+    canActivate: [authRoleGuard],
+    data: { roles: ['instructor'] }
   },
   {
-    path: "packages",
-    component: PackageComponent
+    path: "lesson/:id",
+    component: LessonComponent,
+    canActivate: [authRoleGuard],
+    data: { roles: ['student'] }
   },
   {
-    path: "package-details/:id",
-    component: PackageDetailsComponent
+    path: "instructor-dashboard",
+    component: InstructorDashboardComponent,
+    canActivate: [authRoleGuard],
+    data: { roles: ['instructor'] }
   },
   {
-    path: "instructor-status",
-    component: InstructorStatusComponent
+    path: "create-lesson/:id",
+    component: CreateLessonComponent,
+    canActivate: [authRoleGuard],
+    data: { roles: ['instructor'] }
   },
-  { 
+
+  // صفحات المسؤولين (Admin)
+  {
     path: "dashboard",
     component: DashboardComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'admin' },
+    canActivate: [authRoleGuard],
+    data: { roles: ['admin'] },
     children: [
-      { path: "", redirectTo: "overview", pathMatch: "full" }, // default child
+      { path: "", redirectTo: "overview", pathMatch: "full" },
       { path: "overview", component: DashboardOverviewComponent },
       { path: "instructor", component: DashboardInstructorComponent },
-      { path: "approve-courses", component: DashboardApproveCoursesComponent },
-    ],
+      { path: "approve-courses", component: DashboardApproveCoursesComponent }
+    ]
   },
   {
     path: "instructor-detail/:id",
     component: DashboardInstructorDetailComponent,
     canActivate: [authLoginGuard],
-    data: { role: 'admin' },
+    data: { roles: ['admin'] }
   },
   {
     path: "course-approve/:id",
     component: DashboardCourseDetailsComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'admin' },
+    canActivate: [authRoleGuard],
+    data: { roles: ['admin'] }
   },
   {
     path: "add-user",
     component: DashboardAddUserComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'admin' },
+    canActivate: [authRoleGuard],
+    data: { roles: ['admin'] }
   },
   {
     path: "users-management",
     component: UsersManagementComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'admin' },
+    canActivate: [authRoleGuard],
+    data: { roles: ['admin'] }
   },
   {
     path: "user-details/:id",
     component: UserDetailsComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'admin' },
+    canActivate: [authRoleGuard],
+    data: { roles: ['admin'] }
   },
-  {
-    path: "courses-management",
-    component: CoursesManagementComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'student' },
-  },
-  {
-    path: "messages/:conversationId",
-    component: MessagesComponent,
-  },
-  {
-    path: "create-course",
-    component: CourseCreateComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'instructor' },
-  },
-  {
-    path: "lesson/:id",
-    component: LessonComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'instructor' },
-  },
-  {
-    path: "instructor-dashboard",
-    component: InstructorDashboardComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'instructor' },
-  },
-  {
-    path: "dashboard-user",   // عدلت التسمية
-    component: DashbordUserComponent,
-    canActivate: [authLoginGuard],
-    data: { role: 'student' },
-  },
-  {
-    path: "messages",   // عدلت التسمية
-    component: MessagesComponent,
-  },
-  {
-    path: "profile",
-    component: ProfileComponent,
-  },
-  {
-    path: "unauthorized",
-    component: UnauthorizedComponent,
-    canActivate: [authLoginGuard],
-  }
+
+  // صفحات عامة
+  { path: "packages", component: PackageComponent },
+  { path: "package-details/:id", component: PackageDetailsComponent },
+  { path: "instructor-status", component: InstructorStatusComponent },
+  { path: "massages/:conversationId", component: MessagesComponent },
+  { path: "massages", component: MessagesComponent },
+  { path: "profile", component: ProfileComponent },
+
+  // تسجيل الدخول / التسجيل
+  { path: "login", component: LoginComponent, canActivate: [authLoginGuard] },
+  { path: "register", component: RegisterComponent, canActivate: [authLoginGuard] },
+
+  // صفحة غير مصرح بها
+  { path: "unauthorized", component: UnauthorizedComponent, canActivate: [authLoginGuard] }
 ];
 
 @NgModule({

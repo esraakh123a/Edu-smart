@@ -6,32 +6,46 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class MessageService {
-  private apiUrl = 'http://localhost:3000/message'; // عدلي حسب الـ backend URL
+  private baseUrl = 'http://localhost:3000'; // غيرها لو السيرفر على عنوان مختلف
 
   constructor(private http: HttpClient) {}
 
-  // 📩 إرسال رسالة
-  sendMessage(conversationId: string, senderId: string, text: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/send`, { conversationId, senderId, text });
+  // جلب كل المحادثات الخاصة بالمستخدم
+  getUserConversations(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/conversations`);
   }
 
-  // 📜 جلب الرسائل لمحادثة معينة
-  getMessages(conversationId: string): Observable<any> {
-    return this.http.get(`${this.apiUrl}/get/${conversationId}`);
-  }
-
-  // ❌ حذف رسالة
-  deleteMessage(messageId: string): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/delete/${messageId}`);
-  }
-
-  // 📂 جلب كل المحادثات الخاصة باليوزر
-  getUserConversations(userId: string): Observable<any> {
-    return this.http.get(`${this.apiUrl}/conversations/${userId}`);
-  }
-
-  // 📂 جلب conversation واحد كامل مع الرسائل
+  // جلب محادثة معينة حسب الـ ID
   getConversationById(conversationId: string): Observable<any> {
-    return this.http.get(`${this.apiUrl}/conversation/${conversationId}`);
+    return this.http.get(`${this.baseUrl}/conversations/${conversationId}`);
   }
+
+  // جلب كل الرسائل في محادثة
+  getMessages(conversationId: string): Observable<any> {
+    return this.http.get(`${this.baseUrl}/messages/${conversationId}`);
+  }
+
+  createConversation(userId1: string, userId2: string) {
+    const token = localStorage.getItem('token');
+    return this.http.post('http://localhost:3000/conversations', 
+      { userId1, userId2 },
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+  }
+  
+
+  // إرسال رسالة في محادثة موجودة
+  sendMessage(conversationId: string, senderId: string, receiverId: string, content: string) {
+    const body = {
+      conversationId,
+      senderId,
+      receiverId,
+      content
+    };
+  
+    return this.http.post('http://localhost:3000/messages', body, {
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+  
 }

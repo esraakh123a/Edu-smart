@@ -81,6 +81,12 @@
   {{ (enrollment.progress || 0) === 100 ? 'View Certificate' : 'Continue' }}
 </button>
 
+          <!-- Message Button -->
+          <button
+          class="btn btn-outline-success mt-2 w-100"
+          (click)="messageInstructor(enrollment.courseId?.instructorID)">
+          Message Instructor
+          </button>
             </div>
           </div>
         </div>

@@ -17,7 +17,7 @@ export class CheckoutComponent implements OnInit {
   loading = true;
   error = false;
   fee = 2; // رسوم ثابتة مثال
-
+userData: any;
   constructor(
     private route: ActivatedRoute,
     private courseService: CoursesService,
@@ -35,7 +35,9 @@ export class CheckoutComponent implements OnInit {
     } else {
       this.itemType = 'course';
       this.loadCourse(itemId!);
+
     }
+    this.userData = JSON.parse(localStorage.getItem('userData') || '{}');
   }
 
   loadCourse(itemId: string) {
@@ -107,7 +109,7 @@ export class CheckoutComponent implements OnInit {
   checkout() {
     if (!this.item) return;
 
-    const userId = '6887ddb8e04dbcf6d12e4749'; // مؤقت
+    const userId = this.userData._id; // مؤقت
 
     const payload = {
       userId,

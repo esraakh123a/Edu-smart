@@ -12,7 +12,7 @@ import { AuthService } from './auth.service';
   providedIn: 'root'
 })
 export class InstructorDashboardService {
-  private apiUrl2 = 'http://localhost:3000/courses/create';
+  private apiUrl2 = 'http://localhost:3000/courses';
 
   constructor(private coursesService: CoursesService, private http: HttpClient,private authService: AuthService) {}
   instructorId: string = this.authService.decodeToken().id;
@@ -20,13 +20,11 @@ export class InstructorDashboardService {
 
   // هات كورسات الإنستراكتور
   getInstructorCourses(): Observable<Cours[]> {
-    return this.http.post<Cours[]>(this.apiUrl2,this.instructorId).pipe(
-      map((courses: Cours[]) =>
-        courses.filter((c: Cours) => c.instructorID?.toString() === this.instructorId.toString())
-      )
-    );
+    return this.http.get<Cours[]>(`${this.apiUrl2}/my-courses`);
   }
-  
+  deleteCourse(courseId: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl2}/delete/${courseId}`);
+  }
   // احسب إجمالي عدد الطلاب
   // getTotalStudents(instructorId: string): Observable<number> {
   //   return this.getInstructorCourses(instructorId).pipe(

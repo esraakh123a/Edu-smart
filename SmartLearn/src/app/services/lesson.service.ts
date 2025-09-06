@@ -27,7 +27,8 @@ export class LessonService {
     return this.http.get<any[]>(`${this.apiUrl}/course/${courseId}`);
   }
 
-  get currentLessons(): Lesson[] {
-    return this.lessonsSubject.value;
+  // create lesson
+  createLesson(lesson:Lesson): Observable<Lesson> {
+    return this.http.post<Lesson>(this.apiUrl, lesson);
   }
 }

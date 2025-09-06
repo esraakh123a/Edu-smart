@@ -9,6 +9,7 @@ export interface Cours {
     percentage: number;
     title: string;
     description: string;
+    type: 'course' | 'package';
     price: number;
     coverImageURL: string;
     categoryID: string;

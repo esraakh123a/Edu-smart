@@ -43,6 +43,8 @@
           <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
             <li><a class="dropdown-item" routerLink="/profile">Profile</a></li>
             <li><a class="dropdown-item" routerLink="/massages">Messages</a></li>
+            <li *ngIf="userData.role === 'student'" ><a class="dropdown-item" routerLink="/dashboard-student">Dashboard</a></li>
+            <li *ngIf="userData.role === 'instructor'" ><a class="dropdown-item" routerLink="/instructor-dashboard">Dashboard</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a 
               class="dropdown-item text-danger" 

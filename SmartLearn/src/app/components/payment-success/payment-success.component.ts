@@ -36,9 +36,9 @@ export class PaymentSuccessComponent implements OnInit {
         if (res.success) {
           setTimeout(() => {
             if (itemType === 'course') {
-              this.router.navigate(['/course', itemId]);
+              this.router.navigate(['/course-details', itemId]);
             } else {
-              this.router.navigate(['/package', itemId]);
+              this.router.navigate(['/package-details', itemId]);
             }
           }, 3000);
         }

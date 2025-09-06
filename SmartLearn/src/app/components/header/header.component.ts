@@ -22,7 +22,7 @@ export class HeaderComponent {
   faLanguage = faLanguage;
 
 
-
+userData: any;
 
   ngOnInit(): void {
     this.authService.isLoggedIn$.subscribe(status => {
@@ -30,12 +30,13 @@ export class HeaderComponent {
     });
     // أول ما الكومبوننت يفتح يتحقق هل فيه token ولا لأ
     this.isLoggedIn = !!localStorage.getItem('token');
+    this.userData = JSON.parse(localStorage.getItem('userData') || '{}');
   }
 
 
   logout() {
     localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    localStorage.removeItem('userData');
     this.authService.logout();
     this.router.navigate(['/home']);
     this.isLoggedIn = false;

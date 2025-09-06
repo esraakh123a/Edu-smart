@@ -34,7 +34,7 @@ export class CoursesService {
   }
 
   // إنشاء كورس جديد
-  createCourse(course: Cours): Observable<Cours> {
+  createCourse(course: FormData): Observable<Cours> {
     return this.http.post<Cours>(`${this.baseUrl}/create`, course);
   }
 }
